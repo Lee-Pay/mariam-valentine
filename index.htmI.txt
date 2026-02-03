@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: rgba(0,0,0,0.35);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    input {
+      padding: 12px;
+      width: 80%;
+      border-radius: 10px;
+      border: none;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border-radius: 25px;
+      border: none;
+      background: #ffccd5;
+      color: #000;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #fff;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PASSWORD SCREEN -->
+  <div class="card" id="login">
+    <h2>❤️ Private Page ❤️</h2>
+    <p>This page is only for someone special</p>
+    <input type="password" id="password" placeholder="Enter secret word" />
+    <br />
+    <button onclick="checkPassword()">Open ❤️</button>
+    <p id="error" style="color:#ffb3c1"></p>
+  </div>
+
+  <!-- PROPOSAL SCREEN -->
+  <div class="card hidden" id="proposal">
+    <h1>Mariam ❤️</h1>
+    <p>
+      From the moment you came into my life, everything found meaning.
+      Your smile became my favorite place,
+      your voice my comfort,
+      and your love my greatest blessing.
+      <br><br>
+      Every heartbeat of mine whispers your name,
+      and every future I dream of has you in it.
+    </p>
+    <h2>Will you be my Valentine, Mariam? 💐</h2>
+    <div id="buttons">
+      <button onclick="yesAnswer()">YES ❤️</button>
+      <button onclick="noAnswer()">NO 🙈</button>
+    </div>
+    <p id="response" style="margin-top:20px;font-size:18px"></p>
+    <p style="font-size:40px">💖💍💖</p>
+  </div>
+
+  <script>
+    // CHANGE THIS PASSWORD
+    const SECRET_PASSWORD = "MariamMyForever";
+
+    function checkPassword() {
+      document.getElementById('bgMusic').play();
+      const input = document.getElementById('password').value;
+      if (input === SECRET_PASSWORD) {
+        document.getElementById('login').classList.add('hidden');
+        document.getElementById('proposal').classList.remove('hidden');
+      } else {
+        document.getElementById('error').innerText = "Wrong password ❤️";
+      }
+    }
+    function yesAnswer() {
+      document.getElementById('response').innerHTML = "You just made me the happiest person alive 🥹❤️<br>Happy Valentine’s Day, my forever 💍";
+    }
+
+    function noAnswer() {
+      document.getElementById('response').innerHTML = "Hehe 😅 I’ll keep loving you anyway ❤️ Try again, my love.";
+    }
+  </script>
+
+</body>
+</html>
